@@ -1,0 +1,61 @@
+backend:
+  name: github
+  repo: 8N1YOTA/site-src
+  branch: main
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+i18n:
+  structure: multiple_folders
+  locales: [ja, en]
+  default_locale: ja
+  initial_locales: all
+
+collections:
+  - name: news
+    label: お知らせ・ブログ
+    label_singular: 記事
+    folder: src/content/news
+    create: true
+    i18n: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{date | date('YYYY-MM-DD')}} {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - name: slug
+        label: URL名（半角英小文字・数字・ハイフン）
+        widget: string
+        i18n: duplicate
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "半角英小文字・数字・ハイフンだけで入力してください（例: site-open）"]
+      - { name: title, label: タイトル, widget: string, i18n: true }
+      - name: category
+        label: 種類
+        widget: select
+        options:
+          - { label: お知らせ（Information）, value: info }
+          - { label: ブログ（Blog）, value: blog }
+        default: info
+        i18n: duplicate
+      - name: date
+        label: 公開日時（日本時間）
+        widget: datetime
+        i18n: duplicate
+        input_timezone: Asia/Tokyo
+        default: "{{now}}"
+      - { name: draft, label: 下書き, widget: boolean, default: false, i18n: duplicate }
+      - { name: body, label: 本文, widget: markdown, i18n: true }
+
+  - name: settings
+    label: サイト設定
+    files:
+      - name: site
+        label: 共通設定
+        file: src/_data/site.json
+        fields:
+          - name: signup_url
+            label: 体験運用の申込フォームURL
+            widget: string
+            required: false
+            pattern: ["^https://", "https:// で始まるURLを入力してください"]
