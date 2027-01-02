@@ -1,0 +1,366 @@
+/* 隠しページ（トップのロゴの「O」から開く）。
+   表のトップページと同じ HTML を、<html class="retro"> のあいだだけこの CSS で着せ替える。
+   内容を変えるときは表のページだけ直せばよく、ここは見た目だけを持つ。 */
+
+.retro-only { display: none; }
+
+html.retro {
+  --win: #c0c0c0;
+  --navy: #000080;
+  --link: #0000cc;
+  --bevel: #fff #808080 #808080 #fff;
+  --bevel-in: #808080 #fff #fff #808080;
+  --gothic: "BIZ UDPGothic", sans-serif;
+}
+html.retro body {
+  background: var(--win);
+  color: #000;
+  font-family: "BIZ UDPMincho", serif;
+  line-height: 1.75;
+}
+html.retro .retro-only { display: block; }
+html.retro a { color: var(--link); }
+html.retro a:hover { color: #cc0000; }
+
+/* ---- レイアウト：左にメニューとカウンター、右に本文 ---- */
+html.retro #plan-a {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    "nav main"
+    "lang main"
+    "side main"
+    ". main"
+    "foot foot";
+  gap: 14px;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 12px 40px;
+  min-height: 100vh;
+}
+html.retro .site-header { display: contents; }
+html.retro .site-logo,
+html.retro .menu-button,
+html.retro .float-badges { display: none; }
+html.retro main { grid-area: main; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+html.retro .site-footer { grid-area: foot; }
+html.retro #plan-b { grid-area: side; }
+
+/* 窓（白い箱＋立体の枠） */
+html.retro .site-nav,
+html.retro .lang-switch,
+html.retro #plan-b,
+html.retro main > .section {
+  background: #fff;
+  border: 2px solid;
+  border-color: var(--bevel);
+  outline: 1px solid #000;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---- メニュー ---- */
+html.retro .site-nav {
+  grid-area: nav;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 12px;
+  font-family: var(--gothic);
+  font-size: 15px;
+}
+html.retro .site-nav::before {
+  content: "MENU";
+  font-weight: 700;
+  color: var(--navy);
+  border-bottom: 1px solid #000;
+  margin-bottom: 6px;
+}
+html.retro .site-nav a {
+  color: var(--link);
+  text-decoration: underline;
+  padding: 6px 0;
+  border: 0;
+  font-size: 15px;
+  font-weight: 400;
+}
+html.retro .site-nav a::before { content: "▶ "; }
+html.retro .site-nav a[href="/news/"]::after { content: " NEW!"; color: #cc0000; font-weight: 700; font-size: 12px; }
+
+html.retro .lang-switch {
+  grid-area: lang;
+  align-self: start;
+  justify-content: center;
+  margin: 0;
+  padding: 6px;
+}
+html.retro .lang-switch button {
+  font-family: var(--gothic);
+  color: #000;
+  background: var(--win);
+  border: 2px solid;
+  border-color: var(--bevel);
+  border-radius: 0;
+}
+html.retro .lang-switch button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--bevel-in); }
+
+/* ---- カウンター（隠しページ専用の部品） ---- */
+html.retro #plan-b { align-self: start; padding: 12px; text-align: center; font-size: 13px; }
+html.retro .retro-counter__digits {
+  display: inline-flex;
+  gap: 2px;
+  margin: 4px 0;
+  padding: 3px;
+  background: #000;
+  border: 2px solid;
+  border-color: var(--bevel-in);
+  font: 700 22px/1 "Courier New", monospace;
+}
+html.retro .retro-counter__digits span { background: #222; color: #ff3030; padding: 3px 4px; }
+html.retro .retro-counter__note { font-size: 12px; color: #cc0000; font-weight: 700; }
+html.retro #plan-b hr { border: 0; border-top: 1px solid #808080; margin: 10px 0; }
+html.retro .retro-counter__since { font-size: 12px; color: #444; }
+html.retro .retro-counter__back {
+  margin-top: 10px;
+  padding: 4px 14px;
+  font: 13px var(--gothic);
+  color: #000;
+  background: var(--win);
+  border: 2px solid;
+  border-color: var(--bevel);
+  border-radius: 0;
+  cursor: pointer;
+}
+html.retro .retro-counter__back:active { border-color: var(--bevel-in); }
+
+/* ---- 各セクション ---- */
+html.retro main > .section { padding: 16px; background-image: none; }
+html.retro .container { max-width: none; }
+html.retro .section-title {
+  text-align: left;
+  font: 700 20px/1.4 "BIZ UDPMincho", serif;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+html.retro .section-title::before { content: "◆ "; }
+html.retro .section-title br { display: none; }
+html.retro .q-open { margin: 0; }
+html.retro .sub-title,
+html.retro .summary h3 { color: var(--navy); font: 700 16px var(--gothic); text-align: left; margin: 16px 0 4px; }
+html.retro .summary h3::before { content: "■ "; }
+html.retro .summary,
+html.retro .summary--center,
+html.retro #dym .summary--center { max-width: none; margin: 0; }
+html.retro .more { text-align: right; margin: 6px 0 0; }
+html.retro .more a {
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--link);
+  text-decoration: underline;
+  font-size: 14px;
+  font-weight: 400;
+}
+html.retro .more a:hover { background: none; color: #cc0000; }
+html.retro .more a::before { content: "≫ "; }
+
+html.retro .message,
+html.retro .message--center { max-width: none; text-align: left; }
+html.retro .message__body {
+  background: none;
+  color: #000;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 2;
+}
+
+/* ---- トップの大きな見出し（タイトルバー付きの窓） ---- */
+html.retro .hero {
+  display: block;
+  min-height: 0;
+  padding: 0 0 12px;
+  color: #000;
+  background: #fff;
+  overflow: visible;
+}
+html.retro .hero::before {
+  content: "8N1YOTA.JP - December YOTA Month 2026 特別局";
+  display: block;
+  background: var(--navy);
+  color: #fff;
+  font: 700 14px var(--gothic);
+  text-align: left;
+  padding: 4px 10px;
+  margin-bottom: 20px;
+}
+html.retro .logo-art { display: none; }
+html.retro .hero__title { width: auto; margin: 6px 0 0; font-size: clamp(40px, 9vw, 68px); line-height: 1.15; }
+html.retro .retro-logo {
+  display: inline-block;
+  cursor: pointer;
+  font: 700 1em/1.15 "BIZ UDPMincho", serif;
+  letter-spacing: 0.04em;
+  transform: skewX(-12deg);
+  padding: 0 0.1em;
+  background: linear-gradient(90deg, #e00000 0%, #ff7a00 18%, #e6b800 34%, #19a019 50%, #0066ff 66%, #3a00c8 82%, #b000b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 0 var(--navy));
+}
+html.retro .hero .plate { background: none; text-shadow: none; }
+html.retro .hero .hero__label::before,
+html.retro .hero .hero__sub::before { display: none; }
+html.retro .hero__label { font: 700 14px var(--gothic); color: #cc0000; letter-spacing: 0.1em; }
+html.retro .hero__sub,
+html.retro .hero__sub--top { font: 700 18px "BIZ UDPMincho", serif; color: #000; margin: 4px 0 0; }
+html.retro .hero__date,
+html.retro .hero__utc {
+  font: 400 14px var(--gothic);
+  color: #000;
+  background: #ffffcc;
+  border-radius: 0;
+  padding: 2px 10px;
+  margin: 6px 0 0;
+  letter-spacing: 0;
+}
+html.retro .hero__date small,
+html.retro .hero__utc small { font-size: 1em; letter-spacing: 0; margin-left: 0.3em; }
+html.retro .hero__date .tz,
+html.retro .hero__utc .tz { display: inline; border: 0; padding: 0; margin-left: 0.4em; font-size: 1em; vertical-align: 0; }
+html.retro .hero__actions { margin: 16px 12px 0; gap: 10px; }
+
+/* ボタン（灰色の立体ボタン） */
+html.retro .box-button {
+  flex: 1 1 200px;
+  min-height: 0;
+  background: var(--win);
+  color: #000;
+  border: 2px solid;
+  border-color: var(--bevel);
+  outline: 1px solid #000;
+  border-radius: 0;
+  padding: 8px 16px;
+  font-family: var(--gothic);
+}
+html.retro .box-button:hover { background: var(--win); color: #000; border-color: var(--bevel-in); }
+html.retro .box-button small { font-size: 12px; }
+html.retro .box-button strong { font-size: 16px; }
+
+/* ---- お知らせ一覧 ---- */
+html.retro .info { gap: 4px; max-width: none; }
+html.retro .info a {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--link);
+}
+html.retro .info a:hover { background: none; color: #cc0000; }
+html.retro .info a:hover .info__date { color: #000; }
+html.retro .info__date { display: block; color: #000; font: 700 15px var(--gothic); }
+html.retro .info__title { display: block; padding-left: 1.5em; text-decoration: underline; }
+html.retro .info__new {
+  position: static;
+  float: right;
+  width: auto;
+  height: auto;
+  background: none;
+  color: #cc0000;
+  border-radius: 0;
+  font-size: 12px;
+}
+html.retro .info__new::after { content: "!"; }
+html.retro .info__icon { display: none; }
+
+/* ---- 表 ---- */
+html.retro .table-wrap,
+html.retro .dl-table { border: 0; border-radius: 0; box-shadow: none; background: none; }
+html.retro .table { min-width: 560px; font: 14px var(--gothic); border-collapse: collapse; }
+html.retro .table th,
+html.retro .table td { border: 1px solid #000; padding: 4px 8px; }
+html.retro .table th { background: var(--navy); color: #fff; font-weight: 700; }
+html.retro .table td.date { font: 700 14px var(--gothic); }
+html.retro .table-button { background: var(--win); color: #000; border: 2px solid; border-color: var(--bevel); outline: 1px solid #000; border-radius: 0; padding: 2px 10px; font: 700 13px var(--gothic); }
+html.retro .table-button:hover { background: var(--win); color: #000; border-color: var(--bevel-in); }
+@media (width <= 640px) {
+  html.retro .table--cards { min-width: 0; }
+  html.retro .table--cards tr { border: 1px solid #000; padding: 6px 8px; }
+  html.retro .table--cards tr + tr { border-top: 0; }
+  html.retro .table--cards td { border: 0; padding: 0; }
+}
+html.retro .tz-inline { border: 0; padding: 0; margin-left: 0.3em; font: inherit; vertical-align: 0; }
+html.retro .dl-table { font: 14px var(--gothic); }
+html.retro .dl-table > div { grid-template-columns: 7em 1fr; gap: 0; border: 1px solid #000; border-top: 0; }
+html.retro .dl-table > div:first-child { border-top: 1px solid #000; }
+html.retro .dl-table > div:not(:last-child) { border-bottom: 0; }
+html.retro .dl-table > div + div { border-top: 1px solid #000; }
+html.retro .dl-table dt { min-height: 0; background: var(--navy); color: #fff; justify-content: flex-start; padding: 4px 8px; font-weight: 700; }
+html.retro .dl-table dd { padding: 4px 8px; gap: 0; border-left: 1px solid #000; }
+html.retro .dl-table dd strong { font-weight: 400; }
+
+/* ---- リンク ---- */
+html.retro .link-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+html.retro .link-grid a {
+  flex: 1 1 200px;
+  border: 1px solid #000;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px;
+  text-align: center;
+  font: 14px var(--gothic);
+  color: var(--link);
+  text-decoration: underline;
+}
+html.retro .link-grid strong { font-weight: 400; }
+html.retro .link-grid span { color: #444; font-size: 12px; }
+
+/* ---- 準備中の表示 ---- */
+html.retro .coming-soon {
+  background: #ffffcc;
+  border: 1px dashed #808080;
+  border-radius: 0;
+  padding: 12px;
+  max-width: none;
+  font-family: var(--gothic);
+}
+html.retro .coming-soon__mark,
+html.retro .coming-soon .coming-soon__en { display: none; }
+html.retro .coming-soon .coming-soon__title { font-size: 16px; color: #cc0000; margin: 0; }
+html.retro .coming-soon .coming-soon__text { font-size: 13px; color: #000; }
+
+/* ---- フッター ---- */
+html.retro .site-footer {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  color: #000;
+  border-top: 2px groove #fff;
+  padding: 8px 0 0;
+}
+html.retro .site-footer > span { display: block; }
+html.retro .site-footer .sign { font: 400 13px "BIZ UDPMincho", serif; }
+html.retro .site-footer .dot-o { box-shadow: none; }
+
+/* ---- スマホ：1列に並べる ---- */
+@media (width <= 760px) {
+  html.retro #plan-a {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "nav" "lang" "main" "side" "foot";
+  }
+  html.retro .site-nav { display: flex; padding: 12px; }
+  html.retro .site-nav a { border: 0; padding: 6px 0; }
+}
+
+/* 記事の種類のタグ */
+html.retro .info__meta { display: flex; align-items: center; gap: 8px; }
+html.retro .news-tag { border-radius: 0; font: 700 12px var(--gothic); color: #000; background: var(--win); border: 2px solid; border-color: var(--bevel); }
